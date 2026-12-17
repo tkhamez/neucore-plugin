@@ -1,6 +1,6 @@
 # Changelog
 
-## next
+## 6.4.0 - 2026-12-17
 
 - Service accounts are now available via `FactoryInterface::getServiceAccountProvider`.
 
