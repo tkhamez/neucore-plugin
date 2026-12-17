@@ -10,6 +10,7 @@ use Neucore\Plugin\Core\AccountInterface;
 use Neucore\Plugin\Core\DataInterface;
 use Neucore\Plugin\Core\EsiClientInterface;
 use Neucore\Plugin\Core\FactoryInterface;
+use Neucore\Plugin\Core\ServiceAccountProviderInterface;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Symfony\Component\Yaml\Parser;
@@ -36,6 +37,10 @@ class TestFactory implements FactoryInterface
     }
 
     public function getAccount(): AccountInterface
+    {
+    }
+
+    public function getServiceAccountProvider(): ServiceAccountProviderInterface
     {
     }
 

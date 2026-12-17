@@ -1,5 +1,9 @@
 # Changelog
 
+## next
+
+- Service accounts are now available via `FactoryInterface::getServiceAccountProvider`.
+
 ## 6.3.0 - 2026-11-21
 
 - Added constant `EsiClientInterface::ERROR_INVALID_ESI_PATH`, a new error message for the

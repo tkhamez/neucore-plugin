@@ -8,6 +8,7 @@ use Neucore\Plugin\Core\AccountInterface;
 use Neucore\Plugin\Core\DataInterface;
 use Neucore\Plugin\Core\EsiClientInterface;
 use Neucore\Plugin\Core\FactoryInterface;
+use Neucore\Plugin\Core\ServiceAccountProviderInterface;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
@@ -70,6 +71,16 @@ class FactoryInterfaceTest extends TestCase
     {
         $method = new \ReflectionMethod(FactoryInterface::class, 'getAccount');
         $this->assertSame(AccountInterface::class, $method->getReturnType()->getName());
+        $this->assertFalse($method->getReturnType()->allowsNull());
+
+        $params = $method->getParameters();
+        $this->assertSame(0, count($params));
+    }
+
+    public function testGetServiceAccountProvider()
+    {
+        $method = new \ReflectionMethod(FactoryInterface::class, 'getServiceAccountProvider');
+        $this->assertSame(ServiceAccountProviderInterface::class, $method->getReturnType()->getName());
         $this->assertFalse($method->getReturnType()->allowsNull());
 
         $params = $method->getParameters();

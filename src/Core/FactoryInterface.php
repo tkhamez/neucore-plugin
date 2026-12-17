@@ -28,5 +28,7 @@ interface FactoryInterface
 
     public function getAccount(): AccountInterface;
 
+    public function getServiceAccountProvider(): ServiceAccountProviderInterface;
+
     public function getData(): DataInterface;
 }
